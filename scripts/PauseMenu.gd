@@ -2,7 +2,7 @@ extends CanvasLayer
 # Menu de pausa. process_mode = ALWAYS (definido na cena), entao continua recebendo input
 # com a arvore pausada. ESC (acao "exit") alterna a pausa.
 
-const MAIN_MENU_PATH := "res://scenes/MainMenu.tscn"
+const MAIN_MENU_PATH := "res://scenes/user interface/MainMenu.tscn"
 
 @onready var resume_button: Button = $Root/Center/VBox/ResumeButton
 @onready var menu_button: Button = $Root/Center/VBox/MenuButton

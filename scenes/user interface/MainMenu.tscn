@@ -1,8 +1,8 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=6 format=3 uid="uid://b3d144ymsv17c"]
 
-[ext_resource type="Script" path="res://scripts/MainMenu.gd" id="1_menu"]
-[ext_resource type="Theme" path="res://resources/menu_theme.tres" id="2_theme"]
-[ext_resource type="FontFile" path="res://resources/fonts/Greengoth Expanded.ttf" id="3_font"]
+[ext_resource type="Script" uid="uid://c4hy7ammpavko" path="res://scripts/MainMenu.gd" id="1_menu"]
+[ext_resource type="Theme" uid="uid://qdr8n2a7fhfn" path="res://resources/menu_theme.tres" id="2_theme"]
+[ext_resource type="FontFile" uid="uid://0ei16ekcmm16" path="res://resources/fonts/Greengoth Expanded.ttf" id="3_font"]
 
 [sub_resource type="Gradient" id="Gradient_vignette"]
 offsets = PackedFloat32Array(0.35, 1)
@@ -104,7 +104,6 @@ offset_right = 400.0
 offset_bottom = -20.0
 grow_horizontal = 2
 grow_vertical = 0
-mouse_filter = 2
 theme_override_colors/font_color = Color(0.6, 0.6, 0.6, 1)
 theme_override_font_sizes/font_size = 18
 text = "WASD mover   Mouse mirar   E interagir   ESC pausar"

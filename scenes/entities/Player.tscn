@@ -1,14 +1,15 @@
 [gd_scene load_steps=15 format=3 uid="uid://3o63dn8uw8do"]
 
-[ext_resource type="Script" uid="uid://uo3f6ud5wmcq" path="res://scripts/Player.gd" id="1"]
+[ext_resource type="Script" uid="uid://drkdlj7o5a74a" path="res://scripts/Player.gd" id="1"]
 [ext_resource type="Texture2D" uid="uid://cy8p5mvedymn4" path="res://image/crosshair.png" id="2"]
 [ext_resource type="Shader" uid="uid://bid75uqo6het2" path="res://resources/black and white - shader.gdshader" id="2_qu4a1"]
 [ext_resource type="Texture2D" uid="uid://ba1mvc1fk3h77" path="res://image/fps_shooter_sprites.png" id="3"]
-[ext_resource type="PackedScene" uid="uid://7daamcbi8rru" path="res://scenes/hud.tscn" id="4_mdl7e"]
-[ext_resource type="AudioStream" path="res://audio/shoot.wav" id="sfx_shoot"]
-[ext_resource type="AudioStream" path="res://audio/empty.wav" id="sfx_empty"]
-[ext_resource type="AudioStream" path="res://audio/player_hurt.wav" id="sfx_hurt"]
-[ext_resource type="PackedScene" path="res://scenes/PauseMenu.tscn" id="5_pause"]
+[ext_resource type="PackedScene" uid="uid://7daamcbi8rru" path="res://scenes/user interface/hud.tscn" id="4_mdl7e"]
+[ext_resource type="AudioStream" uid="uid://y5nqum3hhg0p" path="res://audio/shoot.wav" id="sfx_shoot"]
+[ext_resource type="AudioStream" uid="uid://c3sk22kjwypv2" path="res://audio/empty.wav" id="sfx_empty"]
+[ext_resource type="AudioStream" uid="uid://dqrn6r0jleo24" path="res://audio/player_hurt.wav" id="sfx_hurt"]
+[ext_resource type="PackedScene" path="res://scenes/user interface/PauseMenu.tscn" id="5_pause"]
+
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1"]
 radius = 0.49658203

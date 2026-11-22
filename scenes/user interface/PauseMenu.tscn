@@ -1,7 +1,7 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=3 format=3 uid="uid://bak30yhgub0cw"]
 
-[ext_resource type="Script" path="res://scripts/PauseMenu.gd" id="1_pause"]
-[ext_resource type="Theme" path="res://resources/menu_theme.tres" id="2_theme"]
+[ext_resource type="Script" uid="uid://njoua0favol7" path="res://scripts/PauseMenu.gd" id="1_pause"]
+[ext_resource type="Theme" uid="uid://qdr8n2a7fhfn" path="res://resources/menu_theme.tres" id="2_theme"]
 
 [node name="PauseMenu" type="CanvasLayer"]
 process_mode = 3

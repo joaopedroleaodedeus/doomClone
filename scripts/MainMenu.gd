@@ -1,7 +1,7 @@
 extends Control
 # Menu inicial: Novo Jogo / Continuar / Sair.
 
-const LEVEL_PATH := "res://scenes/fase_01.tscn"
+const LEVEL_PATH := "res://scenes/levels/fase_01.tscn"
 const MENU_MUSIC = preload("res://audio/music_menu.wav")
 
 @onready var new_game_button: Button = $Center/VBox/NewGameButton
