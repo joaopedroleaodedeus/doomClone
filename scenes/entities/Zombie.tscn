@@ -1,6 +1,6 @@
 [gd_scene load_steps=9 format=3 uid="uid://cu8ffdqrde38c"]
 
-[ext_resource type="Script" uid="uid://ju0atye7l5cj" path="res://scripts/Zombie.gd" id="1"]
+[ext_resource type="Script" uid="uid://bhbx3f20hydd0" path="res://scripts/Zombie.gd" id="1"]
 [ext_resource type="Texture2D" uid="uid://bacm6g3xyiyqe" path="res://image/fps_monster_sprites.png" id="2"]
 [ext_resource type="AudioStream" path="res://audio/zombie_hit.wav" id="sfx_hit"]
 [ext_resource type="AudioStream" path="res://audio/zombie_die.wav" id="sfx_die"]

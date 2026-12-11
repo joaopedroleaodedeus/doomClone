@@ -20,6 +20,7 @@ config/icon="res://image/icon.png"
 Global="*res://scripts/Global.gd"
 SaveSystem="*res://scripts/saveSystem.gd"
 Music="*res://scripts/Music.gd"
+LevelManager="*res://scripts/LevelManager.gd"
 
 [display]
 

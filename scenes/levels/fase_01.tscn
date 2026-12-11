@@ -1,4 +1,4 @@
-[gd_scene load_steps=56 format=3 uid="uid://06ua7fe2q0t1"]
+[gd_scene load_steps=57 format=3 uid="uid://06ua7fe2q0t1"]
 
 [ext_resource type="ArrayMesh" uid="uid://dqpw2euew5ud5" path="res://assets/kenney_modular-cave-kit_1.0 - OBJ format/corridor-corner.obj" id="1_0777i"]
 [ext_resource type="ArrayMesh" uid="uid://bl5u0ponlotn4" path="res://assets/kenney_modular-cave-kit_1.0 - OBJ format/corridor-transition.obj" id="1_jenqb"]
@@ -19,6 +19,7 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/Gate.tscn" id="19_4ri3g"]
 [ext_resource type="PackedScene" path="res://scenes/objects/SavePoint.tscn" id="19_7blaj"]
 [ext_resource type="PackedScene" path="res://scenes/items/KeyPickup.tscn" id="21_bvrnt"]
+[ext_resource type="PackedScene" path="res://scenes/objects/TransitionZone.tscn" id="22_w3345"]
 [ext_resource type="PackedScene" path="res://scenes/items/AmmoPickup.tscn" id="pk_ammo"]
 [ext_resource type="PackedScene" path="res://scenes/items/HealthPickup.tscn" id="pk_health"]
 
@@ -579,3 +580,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.077542, -0.086639404, 5.659
 
 [node name="KeyPickup" parent="." instance=ExtResource("21_bvrnt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.153583, 1.9184756, 3.170107)
+
+[node name="TransitionZone" parent="." instance=ExtResource("22_w3345")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80, 0, -71.02)
+target_level = "res://scenes/levels/fase_02.tscn"
+size = Vector3(14.7, 8, 25)

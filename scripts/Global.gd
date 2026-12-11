@@ -25,6 +25,9 @@ signal hud_message(text: String)
 var playerPosition: Vector3 = Vector3.ZERO
 var hasLoadedGame: bool = false
 
+# Caminho da fase em que o jogador esta (gravado no save; usado por "Continuar")
+var currentLevel: String = "res://scenes/levels/fase_01.tscn"
+
 
 func is_enemy_dead(enemy_id: String) -> bool:
 	return enemyDeadDict.has(enemy_id)
@@ -128,6 +131,7 @@ func reset_all() -> void:
 	reset_level_time()
 	playerPosition = Vector3.ZERO
 	hasLoadedGame = false
+	currentLevel = "res://scenes/levels/fase_01.tscn"
 
 
 # Zera o cronometro da fase (novo jogo / restart / morte)

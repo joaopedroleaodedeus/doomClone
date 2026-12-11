@@ -2,8 +2,6 @@ extends CanvasLayer
 # Menu de pausa. process_mode = ALWAYS (definido na cena), entao continua recebendo input
 # com a arvore pausada. ESC (acao "exit") alterna a pausa.
 
-const MAIN_MENU_PATH := "res://scenes/user interface/MainMenu.tscn"
-
 @onready var resume_button: Button = $Root/Center/VBox/ResumeButton
 @onready var menu_button: Button = $Root/Center/VBox/MenuButton
 @onready var quit_button: Button = $Root/Center/VBox/QuitButton
@@ -18,6 +16,8 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if LevelManager.is_transitioning():
+		return
 	if event.is_action_pressed("exit"):
 		get_viewport().set_input_as_handled()
 		if get_tree().paused:
@@ -42,9 +42,11 @@ func _resume() -> void:
 
 
 func _on_menu_pressed() -> void:
-	get_tree().paused = false
+	if LevelManager.is_transitioning():
+		return
+	visible = false
 	Music.set_dimmed(false)
-	get_tree().change_scene_to_file(MAIN_MENU_PATH)
+	LevelManager.go_to_main_menu()
 
 
 func _on_quit_pressed() -> void:

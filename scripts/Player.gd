@@ -25,6 +25,8 @@ func _ready():
 	if Global.hasLoadedGame:
 		global_position = Global.playerPosition
 		Global.hasLoadedGame = false
+	elif LevelManager.arriving:
+		pass  # chegou por TransitionZone: mantem vida/municao (o LevelManager ja zerou chaves e cronometro)
 	else:
 		Global.life = Global.initialLife
 		Global.ammo = Global.initialAmmo
@@ -38,7 +40,7 @@ func _input(event):
 
 func _process(_delta):
 	_handle_saving()
-	if Input.is_action_pressed("restart"):
+	if Input.is_action_pressed("restart") and not LevelManager.is_transitioning():
 		get_tree().reload_current_scene()
 	if Input.is_action_just_pressed("flashlight"):
 		spot_light_3d.visible = !spot_light_3d.visible
@@ -50,7 +52,7 @@ func _physics_process(delta):
 
 func _handle_saving():
 	# Salvar agora so nos pontos de salvamento (SavePoint, tecla E). Carregar continua no C.
-	if Input.is_action_just_pressed("carregar"):
+	if Input.is_action_just_pressed("carregar") and not LevelManager.is_transitioning():
 		SaveSystem.loadGame()
 
 func _move(delta):

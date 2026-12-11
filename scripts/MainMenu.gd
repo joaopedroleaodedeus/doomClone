@@ -1,7 +1,6 @@
 extends Control
 # Menu inicial: Novo Jogo / Continuar / Sair.
 
-const LEVEL_PATH := "res://scenes/levels/fase_01.tscn"
 const MENU_MUSIC = preload("res://audio/music_menu.wav")
 
 @onready var new_game_button: Button = $Center/VBox/NewGameButton
@@ -26,13 +25,15 @@ func _ready() -> void:
 
 
 func _on_new_game_pressed() -> void:
-	Global.reset_all()
-	get_tree().change_scene_to_file(LEVEL_PATH)
+	if LevelManager.is_transitioning():
+		return
+	LevelManager.start_new_game()
 
 
 func _on_continue_pressed() -> void:
-	if SaveSystem.read_save():
-		get_tree().change_scene_to_file(LEVEL_PATH)
+	if LevelManager.is_transitioning():
+		return
+	LevelManager.continue_game()
 
 
 func _on_quit_pressed() -> void:

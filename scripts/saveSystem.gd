@@ -28,8 +28,11 @@ func savegame() -> bool:
 		push_error("SaveSystem: Não foi possível criar o diretório.")
 		return false
 
-	# Atualiza a posição no Global
+	# Atualiza a posição e a fase atual no Global
 	Global.playerPosition = player.global_position
+	var scene := get_tree().current_scene
+	if scene != null and scene.scene_file_path != "":
+		Global.currentLevel = scene.scene_file_path
 
 	# Organiza os dados
 	var saveData = {
@@ -41,6 +44,7 @@ func savegame() -> bool:
 		"openedGates": Global.get_opened_gates(),
 		"collectedKeyPickups": Global.get_collected_key_pickups(),
 		"levelTime": Global.levelTime,
+		"currentLevel": Global.currentLevel,
 		"playerPosition": _vector3_to_array(Global.playerPosition)
 	}
 
@@ -63,11 +67,11 @@ func has_save() -> bool:
 	return FileAccess.file_exists(savePath)
 
 
-# Carrega o save e reinicia a fase atual (tecla C dentro do jogo).
+# Carrega o save e vai para a fase em que ele foi gravado (tecla C dentro do jogo).
 func loadGame():
-	if read_save():
-		# Reinicia a cena atual
-		get_tree().reload_current_scene()
+	if LevelManager.is_transitioning():
+		return
+	LevelManager.continue_game()
 
 
 # Le o arquivo de save e preenche o Global (marca hasLoadedGame). Nao troca de cena:
@@ -113,6 +117,8 @@ func read_save() -> bool:
 	Global.set_collected_key_pickups(saveData.get("collectedKeyPickups", {}))
 	# saves antigos nao tem cronometro: comeca de 0
 	Global.levelTime = float(saveData.get("levelTime", 0.0))
+	# saves antigos nao tem a fase: assume a primeira
+	Global.currentLevel = str(saveData.get("currentLevel", "res://scenes/levels/fase_01.tscn"))
 
 	# Recupera a posição do jogador
 	var positionData = saveData.get("playerPosition", [])
