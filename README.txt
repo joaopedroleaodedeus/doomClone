@@ -1,5 +1,10 @@
 DOOMCLONE --------------------------------------------------------------------------------------------------------
 
+
+Projeto realizado para a materia de Manutenção de Software da UTFPR-DV
+
+Github projeto original: https://github.com/Miziziziz/DoomClone
+
 COMO RODAR --------------------------------------------------------------------------------------------------------
 
 
